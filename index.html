@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mai Hoàng Việt</title>
+<title>Mai Hoang Viet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -31,9 +31,6 @@ nav .logo{color:var(--red);font-family:"Be Vietnam Pro",sans-serif;font-weight:7
 nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
 nav .links a{text-decoration:none;font-size:15px;padding:8px 0;opacity:.9}
 nav .links a:hover,nav .links a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:5px}
-.lang{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.lang button{font:inherit;font-size:13px;background:none;color:var(--mute);border:0;padding:6px 12px;cursor:pointer;min-height:34px}
-.lang button[aria-pressed=true]{background:var(--red);color:var(--bg);font-weight:700}
 .hero{padding-top:clamp(40px,7vw,96px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
 .entry{padding:0}
@@ -103,32 +100,31 @@ footer{padding:22px max(5vw,16px);font-size:13.5px;color:var(--mute)}
 </style>
 </head>
 <body>
-<nav aria-label="Điều hướng chính"><div class="wrap">
-  <a class="logo" href="#home">Mai Hoàng Việt</a>
+<nav aria-label="Main navigation"><div class="wrap">
+  <a class="logo" href="#home">Mai Hoang Viet</a>
   <div class="links">
-    <a href="#research" data-vi="Nghiên cứu" data-en="Research">Nghiên cứu</a>
-    <a href="#tools" data-vi="Công cụ học tiếng Anh" data-en="EFL tools">Công cụ học tiếng Anh</a>
-    <a href="#videos" data-vi="Video" data-en="Videos">Video</a>
-    <a href="#pubs" data-vi="Công bố" data-en="Publications">Công bố</a>
-    <a href="#teaching" data-vi="Giảng dạy" data-en="Teaching">Giảng dạy</a>
-    <a href="#contact" data-vi="Liên hệ" data-en="Contact">Liên hệ</a>
+    <a href="#research">Research</a>
+    <a href="#tools">EFL tools</a>
+    <a href="#videos">Videos</a>
+    <a href="#pubs">Publications</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#contact">Contact</a>
   </div>
-  <div class="lang" role="group" aria-label="Ngôn ngữ"><button id="lvi" aria-pressed="true">VI</button><button id="len" aria-pressed="false">EN</button></div>
 </div></nav>
 
 <header class="hero band" id="home"><div class="wrap">
   <article class="entry">
-    <h1 class="head"><span>Mai Hoàng Việt</span></h1>
-    <p class="pron"><i data-vi="dt." data-en="n.">dt.</i><span data-vi="Giảng viên tiếng Anh · Khoa Ngoại ngữ, Trường Đại học Sài Gòn" data-en="English lecturer · Faculty of Foreign Languages, Saigon University">Giảng viên tiếng Anh · Khoa Ngoại ngữ, Trường Đại học Sài Gòn</span></p>
+    <h1 class="head"><span>Mai Hoang Viet</span></h1>
+    <p class="pron"><i>n.</i><span>English lecturer · Faculty of Foreign Languages, Saigon University</span></p>
     <ol class="senses">
-      <li><b data-vi="Người dạy" data-en="Teacher">Người dạy</b><small data-vi="Giảng dạy ngôn ngữ học và kỹ năng tiếng Anh cho sinh viên ngành Ngôn ngữ Anh; luyện thi IELTS từ nền tảng đến 6.5+." data-en="Teaches linguistics and English skills to English majors; IELTS preparation from foundation to 6.5+.">Giảng dạy ngôn ngữ học và kỹ năng tiếng Anh cho sinh viên ngành Ngôn ngữ Anh; luyện thi IELTS từ nền tảng đến 6.5+.</small></li>
-      <li><b data-vi="Người nghiên cứu" data-en="Researcher">Người nghiên cứu</b><small data-vi="Ngôn ngữ học tri nhận, sự mô tả sự kiện chuyển động, phân tích diễn ngôn và AI trong viết học thuật. Thạc sĩ Ngôn ngữ Anh (HUTECH, 2022); nghiên cứu sinh tại Trường Đại học Nguyễn Tất Thành." data-en="Cognitive linguistics, motion-event description, discourse analysis and AI in academic writing. MA in English Language (HUTECH, 2022); PhD candidate at Nguyen Tat Thanh University.">Ngôn ngữ học tri nhận, sự mô tả sự kiện chuyển động, phân tích diễn ngôn và AI trong viết học thuật. Thạc sĩ Ngôn ngữ Anh (HUTECH, 2022); nghiên cứu sinh tại Trường Đại học Nguyễn Tất Thành.</small></li>
-      <li><b data-vi="Người làm công cụ" data-en="Tool maker">Người làm công cụ</b><small data-vi="Tự thiết kế các công cụ web nhỏ giúp người học luyện từ vựng, phát âm, đọc và viết." data-en="Builds small web tools that help learners practise vocabulary, pronunciation, reading and writing.">Tự thiết kế các công cụ web nhỏ giúp người học luyện từ vựng, phát âm, đọc và viết.</small></li>
+      <li><b>Teacher</b><small>Teaches linguistics and English skills to English majors; IELTS preparation from foundation to 6.5+.</small></li>
+      <li><b>Researcher</b><small>Cognitive linguistics, motion-event description, discourse analysis and AI in academic writing. MA in English Language (HUTECH, 2022); PhD candidate at Nguyen Tat Thanh University.</small></li>
+      <li><b>Tool maker</b><small>Builds small web tools that help learners practise vocabulary, pronunciation, reading and writing.</small></li>
     </ol>
-    <p class="ex" data-vi="“Học ngôn ngữ là học cách một cộng đồng nhìn thế giới.”" data-en="“To learn a language is to learn how a community sees the world.”">“Học ngôn ngữ là học cách một cộng đồng nhìn thế giới.”</p>
+    <p class="ex">“To learn a language is to learn how a community sees the world.”</p>
   </article>
   <aside class="side">
-    <div class="portrait" aria-label="Khung ảnh chân dung">
+    <div class="portrait" aria-label="Portrait">
       <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe6f3"/><stop offset="1" stop-color="#c9d4ea"/></linearGradient></defs>
         <rect width="400" height="500" fill="url(#pg)"/>
@@ -140,7 +136,7 @@ footer{padding:22px max(5vw,16px);font-size:13.5px;color:var(--mute)}
         <path d="M178 305q22 16 44 0" fill="none" stroke="#8a4b2e" stroke-width="5" stroke-linecap="round"/>
         <path d="M150 400l50 40 50-40" fill="none" stroke="#fff" stroke-width="8"/>
       </svg>
-      <span class="stamp" data-vi="Ảnh của bạn đặt ở đây" data-en="Your photo here">Ảnh của bạn đặt ở đây</span>
+      <span class="stamp">Your photo here</span>
     </div>
     <div>
       <div class="btns">
@@ -151,19 +147,19 @@ footer{padding:22px max(5vw,16px);font-size:13.5px;color:var(--mute)}
         <a class="btn" href="#"><span class="d"></span>GitHub</a>
         <a class="btn" href="#contact"><span class="d"></span>Email</a>
       </div>
-      <p class="note" data-vi="Bản nháp: ảnh, đường dẫn và danh sách bên dưới là nội dung mẫu." data-en="Draft: photo, links and lists below are sample content.">Bản nháp: ảnh, đường dẫn và danh sách bên dưới là nội dung mẫu.</p>
+      <p class="note">Draft: photo, links and lists below are sample content.</p>
     </div>
   </aside>
 </div></header>
 
 <section class="band" id="research"><div class="wrap">
-  <div class="sechead"><div><h2 data-vi="Hướng nghiên cứu" data-en="Research interests">Hướng nghiên cứu</h2></div></div>
+  <div class="sechead"><div><h2>Research interests</h2></div></div>
   <div class="interests" id="interests"></div>
 </div></section>
 
 <section class="band alt" id="tools"><div class="wrap">
   <div class="sechead">
-    <div><h2 data-vi="Công cụ học tiếng Anh" data-en="English learning tools">Công cụ học tiếng Anh</h2><p data-vi="Mở trực tiếp trên trình duyệt, không cần cài đặt hay đăng nhập." data-en="Open in any browser, no install or sign-in needed.">Mở trực tiếp trên trình duyệt, không cần cài đặt hay đăng nhập.</p></div>
+    <div><h2>English learning tools</h2><p>Open in any browser, no install or sign-in needed.</p></div>
     <div class="chips" id="tfilter"></div>
   </div>
   <div class="grid" id="toolgrid"></div>
@@ -171,59 +167,59 @@ footer{padding:22px max(5vw,16px);font-size:13.5px;color:var(--mute)}
 
 <section class="band" id="videos"><div class="wrap">
   <div class="sechead">
-    <div><h2 data-vi="Video học tập & nghiên cứu" data-en="Learning & research videos">Video học tập &amp; nghiên cứu</h2><p data-vi="Bài giảng ngắn, hướng dẫn dùng công cụ và chia sẻ phương pháp nghiên cứu." data-en="Short lectures, tool walkthroughs and research-method talks.">Bài giảng ngắn, hướng dẫn dùng công cụ và chia sẻ phương pháp nghiên cứu.</p></div>
+    <div><h2>Learning & research videos</h2><p>Short lectures, tool walkthroughs and research-method talks.</p></div>
     <div class="chips" id="vfilter"></div>
   </div>
   <div class="grid" id="vidgrid"></div>
 </div></section>
 
 <section class="band alt" id="pubs"><div class="wrap">
-  <div class="sechead"><div><h2 data-vi="Công bố khoa học" data-en="Publications">Công bố khoa học</h2><p data-vi="Bài báo, kỷ yếu hội thảo và báo cáo. Danh sách mẫu, sẽ thay bằng công bố thật." data-en="Articles, proceedings and talks. Sample list, to be replaced.">Bài báo, kỷ yếu hội thảo và báo cáo. Danh sách mẫu, sẽ thay bằng công bố thật.</p></div></div>
+  <div class="sechead"><div><h2>Publications</h2><p>Articles, proceedings and talks. Sample list, to be replaced.</p></div></div>
   <div class="pubs" id="publist"></div>
 </div></section>
 
 <section class="band" id="teaching"><div class="wrap">
-  <div class="sechead"><div><h2 data-vi="Giảng dạy" data-en="Teaching">Giảng dạy</h2></div></div>
+  <div class="sechead"><div><h2>Teaching</h2></div></div>
   <div class="courses" id="courselist"></div>
 </div></section>
 
 <section class="band contact" id="contact"><div class="wrap">
-  <div><h2 data-vi="Liên hệ hợp tác" data-en="Get in touch">Liên hệ hợp tác</h2><p data-vi="Trao đổi về nghiên cứu, mời báo cáo, hoặc góp ý cho các công cụ học tiếng Anh." data-en="For research collaboration, talk invitations, or feedback on the tools.">Trao đổi về nghiên cứu, mời báo cáo, hoặc góp ý cho các công cụ học tiếng Anh.</p></div>
+  <div><h2>Get in touch</h2><p>For research collaboration, talk invitations, or feedback on the tools.</p></div>
   <div class="btns"><a class="btn" href="#">email@sgu.edu.vn</a><a class="btn" href="#">Facebook</a><a class="btn" href="#">Zalo</a></div>
 </div></section>
 
-<footer><div class="wrap">© 2026 Mai Hoàng Việt · Khoa Ngoại ngữ, Trường Đại học Sài Gòn</div></footer>
+<footer><div class="wrap">© 2026 Mai Hoang Viet · Faculty of Foreign Languages, Saigon University</div></footer>
 
 <script>
 {
 const C=["#1e3a8a","#24438f","#1a3278","#2c4d9c","#203d85","#172d6c"];
 const interests=[
- ["Ngôn ngữ học tri nhận","Cognitive linguistics","Ẩn dụ ý niệm, phạm trù hoá, ngữ pháp tri nhận.","Conceptual metaphor, categorisation, cognitive grammar."],
- ["Sự kiện chuyển động","Motion events","Cách tiếng Anh và tiếng Việt mô tả chuyển động theo khung Talmy.","How English and Vietnamese encode motion, after Talmy."],
- ["Phân tích diễn ngôn","Discourse analysis","Liên kết, mạch lạc và cấu trúc văn bản học thuật.","Cohesion, coherence and academic text structure."],
- ["AI trong viết học thuật","AI in academic writing","Sinh viên dùng AI khi viết đề cương nghiên cứu.","How students use AI when drafting research proposals."],
- ["Giảng dạy IELTS","IELTS pedagogy","Phản hồi bài viết, rubric và độ tin cậy chấm điểm.","Writing feedback, rubrics and rater reliability."]];
+ ["Cognitive linguistics","Conceptual metaphor, categorisation, cognitive grammar."],
+ ["Motion events","How English and Vietnamese encode motion, following Talmy."],
+ ["Discourse analysis","Cohesion, coherence and the structure of academic texts."],
+ ["AI in academic writing","How students use AI when drafting research proposals."],
+ ["IELTS pedagogy","Writing feedback, rubrics and rater reliability."]];
 const tools=[
- ["IPA Trainer","Nghe và gõ phiên âm IPA cho 600 từ thông dụng, chấm điểm ngay.","Hear a word, type its IPA, get instant scoring.","Phát âm","ipa"],
- ["Collocation Cards","Thẻ ghi nhớ cụm từ theo chủ đề IELTS, có lặp lại ngắt quãng.","Topic-based collocation flashcards with spaced repetition.","Từ vựng","cards"],
- ["Writing Task 2 Checker","Kiểm tra bố cục, từ nối và độ dài bài viết Task 2 theo rubric.","Checks structure, linkers and length against the Task 2 rubric.","IELTS","bars"],
- ["Reading Timer","Luyện đọc IELTS có bấm giờ từng đoạn và thống kê tốc độ.","Timed IELTS reading practice with per-passage speed stats.","IELTS","clock"],
- ["Word Family Builder","Kéo thả để ghép danh, động, tính, trạng từ cùng họ từ.","Drag-and-drop word-family builder.","Từ vựng","blocks"],
- ["Minimal Pairs","Phân biệt cặp âm dễ nhầm như /ɪ/–/iː/, /s/–/ʃ/.","Practise tricky sound pairs such as /ɪ/–/iː/.","Phát âm","wave"]];
+ ["IPA Trainer","Hear a word, type its IPA transcription, get instant scoring.","Pronunciation","ipa"],
+ ["Collocation Cards","Topic-based IELTS collocation flashcards with spaced repetition.","Vocabulary","cards"],
+ ["Writing Task 2 Checker","Checks structure, linking words and length against the Task 2 rubric.","IELTS","bars"],
+ ["Reading Timer","Timed IELTS reading practice with per-passage speed stats.","IELTS","clock"],
+ ["Word Family Builder","Drag and drop to build noun, verb, adjective and adverb forms.","Vocabulary","blocks"],
+ ["Minimal Pairs","Practise easily confused sounds such as /ɪ/–/iː/ and /s/–/ʃ/.","Pronunciation","wave"]];
 const vids=[
- ["Ẩn dụ ý niệm trong 10 phút","Bài giảng","12:40",0],["Cách dùng IPA Trainer","Hướng dẫn công cụ","05:15",1],["Task 2: mở bài trong 4 câu","IELTS","09:02",3],
- ["Khung Talmy cho người mới","Nghiên cứu","18:30",4],["Viết đề cương nghiên cứu với AI","Nghiên cứu","15:10",2],["Collocation chủ đề Education","IELTS","07:48",5]];
+ ["Conceptual metaphor in 10 minutes","Lectures","12:40",0],["How to use the IPA Trainer","Tool guides","05:15",1],["Task 2: a four-sentence introduction","IELTS","09:02",3],
+ ["Talmy's framework for beginners","Research","18:30",4],["Drafting a research proposal with AI","Research","15:10",2],["Collocations for the topic Education","IELTS","07:48",5]];
 const pubs=[
- [2026,[["Kỷ yếu","Proceedings","Mô tả sự kiện chuyển động trong lời kể của người học tiếng Anh","Kỷ yếu hội thảo ICELT 2026 (đồng tác giả)"],["Bài báo","Article","Sinh viên Ngôn ngữ Anh dùng AI khi viết đề cương nghiên cứu: một khảo sát tại Đại học Sài Gòn","Tạp chí Khoa học Đại học Sài Gòn"]]],
- [2025,[["Báo cáo","Talk","Thiết kế công cụ web nhỏ cho lớp IELTS","Hội thảo giảng dạy tiếng Anh cấp khoa"]]],
- [2022,[["Luận văn","Thesis","Luận văn thạc sĩ Ngôn ngữ Anh","Trường Đại học Công nghệ TP.HCM (HUTECH)"]]]];
+ [2026,[["Proceedings","Motion-event descriptions in English learners' narratives","ICELT 2026 Conference Proceedings (co-author)"],["Article","English majors' use of AI in research proposal writing: a survey at Saigon University","Saigon University Journal of Science"]]],
+ [2025,[["Talk","Designing small web tools for IELTS classes","Faculty seminar on English language teaching"]]],
+ [2022,[["Thesis","MA thesis in English Language","Ho Chi Minh City University of Technology (HUTECH)"]]]];
 const courses=[
- ["Phân tích diễn ngôn","Discourse Analysis","813075","Liên kết, mạch lạc, phân tích văn bản thực tế."],
- ["Nhập môn Ngôn ngữ học tri nhận","Introduction to Cognitive Linguistics","813412","Ẩn dụ, hoán dụ, lược đồ hình ảnh, phạm trù."],
- ["Đọc – Viết 4 (CLC)","Reading – Writing 4","813411","Đọc học thuật và viết luận cho chương trình chất lượng cao."],
- ["Luyện thi IELTS","IELTS preparation","3.0 → 6.5+","Lớp nền tảng, 5.0–6.0 và 6.0–6.5+."]];
+ ["Discourse Analysis","813075","Cohesion, coherence and analysis of authentic texts."],
+ ["Introduction to Cognitive Linguistics","813412","Metaphor, metonymy, image schemas and categorisation."],
+ ["Reading – Writing 4 (High-Quality Program)","813411","Academic reading and essay writing."],
+ ["IELTS preparation","3.0 → 6.5+","Foundation, 5.0–6.0 and 6.0–6.5+ classes."]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let lang="vi",tf="all",vf="all";
+let tf="all",vf="all";
 const art=(k,c)=>{const b=`<rect width="300" height="130" fill="${c}"/>`;const m={
  ipa:`<text x="150" y="88" text-anchor="middle" font-family=""Be Vietnam Pro",sans-serif" font-size="56" font-weight="700" fill="#fff">/ˈwɜːd/</text>`,
  cards:`<rect x="70" y="30" width="120" height="76" rx="6" fill="#ffffff55" transform="rotate(-8 130 68)"/><rect x="100" y="28" width="130" height="80" rx="6" fill="#fff"/><text x="165" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="${c}">make progress</text>`,
@@ -232,25 +228,17 @@ const art=(k,c)=>{const b=`<rect width="300" height="130" fill="${c}"/>`;const m
  blocks:[0,1,2,3].map(i=>`<rect x="${58+i*48}" y="${40+(i%2)*16}" width="42" height="42" rx="5" fill="#fff" opacity="${1-i*.15}"/>`).join(''),
  wave:`<path d="M30 65`+Array.from({length:12},(_,i)=>` q10 ${i%2?40:-40} 20 0`).join('')+`" fill="none" stroke="#fff" stroke-width="6"/>`};
  return `<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b}${m[k]}</svg>`};
-const chips=(el,list,cur,id)=>{document.getElementById(el).innerHTML=list.map(t=>`<button class="chip" data-f="${id}" data-v="${esc(t)}" aria-pressed="${t===cur}">${t==="all"?(lang==="vi"?"Tất cả":"All"):esc(t)}</button>`).join('')};
+const chips=(el,list,cur,id)=>{document.getElementById(el).innerHTML=list.map(t=>`<button class="chip" data-f="${id}" data-v="${esc(t)}" aria-pressed="${t===cur}">${t==="all"?"All":esc(t)}</button>`).join('')};
 const render=()=>{
- const v=lang==="vi";
- document.getElementById("interests").innerHTML=interests.map(r=>`<div><b>${esc(v?r[0]:r[1])}</b><span>${esc(v?r[2]:r[3])}</span></div>`).join('');
- chips("tfilter",["all",...new Set(tools.map(t=>t[3]))],tf,"t");
- document.getElementById("toolgrid").innerHTML=tools.filter(t=>tf==="all"||t[3]===tf).map((t,i)=>`<article class="tool"><div class="art">${art(t[4],C[tools.indexOf(t)%C.length])}</div><div class="body"><span class="tag">${esc(t[3])}</span><h3>${esc(t[0])}</h3><p>${esc(v?t[1]:t[2])}</p><a class="go" href="#">${v?"Dùng ngay":"Open tool"}</a></div></article>`).join('');
+ document.getElementById("interests").innerHTML=interests.map(r=>`<div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('');
+ chips("tfilter",["all",...new Set(tools.map(t=>t[2]))],tf,"t");
+ document.getElementById("toolgrid").innerHTML=tools.filter(t=>tf==="all"||t[2]===tf).map(t=>`<article class="tool"><div class="art">${art(t[3],C[tools.indexOf(t)%C.length])}</div><div class="body"><span class="tag">${esc(t[2])}</span><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><a class="go" href="#">Open tool</a></div></article>`).join('');
  chips("vfilter",["all",...new Set(vids.map(t=>t[1]))],vf,"v");
  document.getElementById("vidgrid").innerHTML=vids.filter(t=>vf==="all"||t[1]===vf).map(t=>`<a class="vid" href="#"><div class="thumb" style="background:${C[t[3]]}"><span class="play"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1l17 10L2 21z" fill="${C[t[3]]}"/></svg></span><span class="t">${esc(t[0])}</span><span class="dur">${esc(t[2])}</span></div><small>${esc(t[1])}</small></a>`).join('');
- document.getElementById("publist").innerHTML=pubs.map(([y,items])=>`<div class="y">${y}</div><div class="p">${items.map(p=>`<div><span class="k">${esc(v?p[0]:p[1])}</span><b>${esc(p[2])}</b><br><em>${esc(p[3])}</em></div>`).join('')}</div>`).join('');
- document.getElementById("courselist").innerHTML=courses.map(c=>`<div class="course"><h3>${esc(v?c[0]:c[1])}</h3><code>${esc(c[2])}</code><p>${esc(c[3])}</p></div>`).join('');
- document.querySelectorAll("[data-vi]").forEach(e=>e.textContent=e.dataset[lang]);
- document.documentElement.lang=lang;
- document.getElementById("lvi").setAttribute("aria-pressed",v);document.getElementById("len").setAttribute("aria-pressed",!v);
+ document.getElementById("publist").innerHTML=pubs.map(([y,items])=>`<div class="y">${y}</div><div class="p">${items.map(p=>`<div><span class="k">${esc(p[0])}</span><b>${esc(p[1])}</b><br><em>${esc(p[2])}</em></div>`).join('')}</div>`).join('');
+ document.getElementById("courselist").innerHTML=courses.map(c=>`<div class="course"><h3>${esc(c[0])}</h3><code>${esc(c[1])}</code><p>${esc(c[2])}</p></div>`).join('');
 };
 document.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.f==="t")tf=b.dataset.v;else vf=b.dataset.v;render()});
-const setLang=l=>{lang=l;try{localStorage.setItem("lang",l)}catch(_){}render()};
-document.getElementById("lvi").onclick=()=>setLang("vi");
-document.getElementById("len").onclick=()=>setLang("en");
-try{lang=localStorage.getItem("lang")||"vi"}catch(_){}
 render();
 }
 </script>
