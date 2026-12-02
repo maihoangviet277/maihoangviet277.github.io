@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mai Hoàng Việt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE minimal academic: quiet, lots of air, one dark blue
+   IDEA the page is a learner's dictionary; the owner is the headword, each section an entry
+   PICTURE hero dictionary entry with numbered senses, beside a stamped portrait card and a highlighter stroke
+   COLOUR white, ink #111827, dark blue #1e3a8a for marks and the closing band only
+   TYPE Be Vietnam Pro throughout, weight contrast only
+   LAYOUT laptop: red top band with nav, entry left 60% / portrait card right; phone: stacked entry, card, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1117);--ink:light-dark(#111827,#eef1f7);--mute:light-dark(#5b6475,#a3acbd);--red:light-dark(#1e3a8a,#9db8ff);--redf:light-dark(#14295f,#0e1a3a);--line:light-dark(#e3e7ef,#262b36);--card:light-dark(#f6f8fc,#161a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3{font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;min-height:58px}
+nav .logo{color:var(--red);font-family:"Be Vietnam Pro",sans-serif;font-weight:700;font-size:19px;text-decoration:none;margin-right:auto}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{text-decoration:none;font-size:15px;padding:8px 0;opacity:.9}
+nav .links a:hover,nav .links a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.lang{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.lang button{font:inherit;font-size:13px;background:none;color:var(--mute);border:0;padding:6px 12px;cursor:pointer;min-height:34px}
+.lang button[aria-pressed=true]{background:var(--red);color:var(--bg);font-weight:700}
+.hero{padding-top:clamp(40px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.entry{padding:0}
+.head{font-size:clamp(40px,6vw,64px);font-weight:700;letter-spacing:-.03em}
+.head span{color:var(--ink)}
+.pron{color:var(--mute);margin:10px 0 18px;font-size:15px}
+.pron i{color:var(--red);font-style:normal;font-weight:700;font-family:"Be Vietnam Pro",sans-serif;margin-right:6px}
+ol.senses{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.senses li{counter-increment:s;position:relative;padding:12px 0 12px 46px;border-top:1px solid var(--line)}
+ol.senses li::before{content:counter(s);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;border:1px solid var(--red);color:var(--red);font:700 14px/26px "Be Vietnam Pro";text-align:center}
+ol.senses b{display:block;font-size:17px}
+ol.senses small{color:var(--mute);font-size:14.5px}
+.ex{margin-top:16px;padding:4px 16px;border-left:2px solid var(--red);color:var(--mute);font-family:"Be Vietnam Pro",sans-serif;font-style:normal;font-size:15.5px}
+.side{display:flex;flex-direction:column;gap:16px}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--card)}
+.portrait svg{position:absolute;inset:0;width:100%;height:100%}
+.stamp{position:absolute;left:12px;bottom:12px;background:var(--bg);color:var(--mute);font-size:12.5px;padding:4px 10px;border-radius:4px}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px}
+.btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-size:14.5px;font-weight:500;background:var(--bg)}
+.btn:hover,.btn:focus-visible{border-color:var(--red);color:var(--red)}
+.btn .d{width:6px;height:6px;border-radius:50%;background:var(--red);flex:none}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+.sechead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:26px}
+.sechead p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--red);color:var(--bg);border-color:var(--red)}
+.interests{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.interests div{background:var(--bg);padding:18px 20px}
+.interests b{font-family:"Be Vietnam Pro",sans-serif;font-size:18px;display:block;margin-bottom:4px}
+.interests span{color:var(--mute);font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.tool{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg)}
+.tool .art{height:96px;position:relative}
+.tool .art svg{position:absolute;inset:0;width:100%;height:100%}
+.tool .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tool p{margin:0;color:var(--mute);font-size:14.5px;flex:1}
+.tag{font-size:12.5px;font-weight:700;color:var(--red)}
+.go{align-self:flex-start;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:6px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.vid{text-decoration:none;display:flex;flex-direction:column;gap:8px}
+.thumb{aspect-ratio:16/9;border-radius:6px;position:relative;overflow:hidden;display:grid;place-items:center}
+.thumb .t{position:absolute;left:14px;bottom:12px;right:60px;color:#fff;font-family:"Be Vietnam Pro",sans-serif;font-weight:700;font-size:19px;line-height:1.15}
+.play{width:54px;height:54px;border-radius:50%;background:#fffffff0;display:grid;place-items:center;transition:transform .2s}
+.vid:hover .play{transform:scale(1.08)}
+.dur{position:absolute;right:10px;bottom:10px;background:#000000b0;color:#fff;font-size:12.5px;padding:2px 7px;border-radius:4px}
+.vid small{color:var(--mute);font-size:13.5px}
+.pubs{display:grid;grid-template-columns:max-content minmax(0,1fr);border-top:1px solid var(--ink)}
+.pubs .y{font-family:"Be Vietnam Pro",sans-serif;font-weight:700;font-size:22px;padding:14px 28px 14px 0;border-bottom:1px solid var(--line);color:var(--red)}
+.pubs .p{padding:16px 0;border-bottom:1px solid var(--line)}
+.pubs .p div+div{margin-top:12px}
+.pubs .k{font-size:12.5px;font-weight:700;border:1px solid currentColor;border-radius:3px;padding:1px 6px;margin-right:8px;white-space:nowrap}
+.pubs em{color:var(--mute);font-size:14.5px}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:18px}
+.course{border-top:2px solid var(--red);padding-top:14px}
+.course code{font-size:13px;color:var(--mute)}
+.course p{margin:6px 0 0;font-size:14.5px;color:var(--mute)}
+.contact{background:var(--redf);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{opacity:.92}
+.contact .btn{background:transparent;color:#fff;border:1px solid #ffffff60}
+footer{padding:22px max(5vw,16px);font-size:13.5px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:860px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);align-items:start}.portrait{aspect-ratio:4/5}}
+@media(max-width:600px){nav .links{width:100%;overflow-x:auto;flex-wrap:nowrap}nav .links a{flex:none}.side{grid-template-columns:minmax(0,1fr)}.portrait{aspect-ratio:16/10}.pubs{grid-template-columns:minmax(0,1fr)}.pubs .y{padding:12px 0 0;border:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Điều hướng chính"><div class="wrap">
+  <a class="logo" href="#home">Mai Hoàng Việt</a>
+  <div class="links">
+    <a href="#research" data-vi="Nghiên cứu" data-en="Research">Nghiên cứu</a>
+    <a href="#tools" data-vi="Công cụ học tiếng Anh" data-en="EFL tools">Công cụ học tiếng Anh</a>
+    <a href="#videos" data-vi="Video" data-en="Videos">Video</a>
+    <a href="#pubs" data-vi="Công bố" data-en="Publications">Công bố</a>
+    <a href="#teaching" data-vi="Giảng dạy" data-en="Teaching">Giảng dạy</a>
+    <a href="#contact" data-vi="Liên hệ" data-en="Contact">Liên hệ</a>
+  </div>
+  <div class="lang" role="group" aria-label="Ngôn ngữ"><button id="lvi" aria-pressed="true">VI</button><button id="len" aria-pressed="false">EN</button></div>
+</div></nav>
+
+<header class="hero band" id="home"><div class="wrap">
+  <article class="entry">
+    <h1 class="head"><span>Mai Hoàng Việt</span></h1>
+    <p class="pron"><i data-vi="dt." data-en="n.">dt.</i><span data-vi="Giảng viên tiếng Anh · Khoa Ngoại ngữ, Trường Đại học Sài Gòn" data-en="English lecturer · Faculty of Foreign Languages, Saigon University">Giảng viên tiếng Anh · Khoa Ngoại ngữ, Trường Đại học Sài Gòn</span></p>
+    <ol class="senses">
+      <li><b data-vi="Người dạy" data-en="Teacher">Người dạy</b><small data-vi="Giảng dạy ngôn ngữ học và kỹ năng tiếng Anh cho sinh viên ngành Ngôn ngữ Anh; luyện thi IELTS từ nền tảng đến 6.5+." data-en="Teaches linguistics and English skills to English majors; IELTS preparation from foundation to 6.5+.">Giảng dạy ngôn ngữ học và kỹ năng tiếng Anh cho sinh viên ngành Ngôn ngữ Anh; luyện thi IELTS từ nền tảng đến 6.5+.</small></li>
+      <li><b data-vi="Người nghiên cứu" data-en="Researcher">Người nghiên cứu</b><small data-vi="Ngôn ngữ học tri nhận, sự mô tả sự kiện chuyển động, phân tích diễn ngôn và AI trong viết học thuật. Thạc sĩ Ngôn ngữ Anh (HUTECH, 2022); nghiên cứu sinh tại Trường Đại học Nguyễn Tất Thành." data-en="Cognitive linguistics, motion-event description, discourse analysis and AI in academic writing. MA in English Language (HUTECH, 2022); PhD candidate at Nguyen Tat Thanh University.">Ngôn ngữ học tri nhận, sự mô tả sự kiện chuyển động, phân tích diễn ngôn và AI trong viết học thuật. Thạc sĩ Ngôn ngữ Anh (HUTECH, 2022); nghiên cứu sinh tại Trường Đại học Nguyễn Tất Thành.</small></li>
+      <li><b data-vi="Người làm công cụ" data-en="Tool maker">Người làm công cụ</b><small data-vi="Tự thiết kế các công cụ web nhỏ giúp người học luyện từ vựng, phát âm, đọc và viết." data-en="Builds small web tools that help learners practise vocabulary, pronunciation, reading and writing.">Tự thiết kế các công cụ web nhỏ giúp người học luyện từ vựng, phát âm, đọc và viết.</small></li>
+    </ol>
+    <p class="ex" data-vi="“Học ngôn ngữ là học cách một cộng đồng nhìn thế giới.”" data-en="“To learn a language is to learn how a community sees the world.”">“Học ngôn ngữ là học cách một cộng đồng nhìn thế giới.”</p>
+  </article>
+  <aside class="side">
+    <div class="portrait" aria-label="Khung ảnh chân dung">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe6f3"/><stop offset="1" stop-color="#c9d4ea"/></linearGradient></defs>
+        <rect width="400" height="500" fill="url(#pg)"/>
+        <ellipse cx="200" cy="520" rx="150" ry="120" fill="#1e3a8a"/>
+        <rect x="178" y="330" width="44" height="60" fill="#e8b48e"/>
+        <circle cx="200" cy="260" r="88" fill="#f1c39f"/>
+        <path d="M112 250c0-62 40-100 90-100s88 36 88 96c-18-30-50-44-90-44-36 0-66 16-88 48z" fill="#1d1d1d"/>
+        <rect x="150" y="252" width="40" height="26" rx="8" fill="none" stroke="#141414" stroke-width="5"/><rect x="210" y="252" width="40" height="26" rx="8" fill="none" stroke="#141414" stroke-width="5"/><path d="M190 262h20" stroke="#141414" stroke-width="5"/>
+        <path d="M178 305q22 16 44 0" fill="none" stroke="#8a4b2e" stroke-width="5" stroke-linecap="round"/>
+        <path d="M150 400l50 40 50-40" fill="none" stroke="#fff" stroke-width="8"/>
+      </svg>
+      <span class="stamp" data-vi="Ảnh của bạn đặt ở đây" data-en="Your photo here">Ảnh của bạn đặt ở đây</span>
+    </div>
+    <div>
+      <div class="btns">
+        <a class="btn" href="#"><span class="d"></span>Google Scholar</a>
+        <a class="btn" href="#"><span class="d"></span>ORCID</a>
+        <a class="btn" href="#"><span class="d"></span>ResearchGate</a>
+        <a class="btn" href="#"><span class="d"></span>YouTube</a>
+        <a class="btn" href="#"><span class="d"></span>GitHub</a>
+        <a class="btn" href="#contact"><span class="d"></span>Email</a>
+      </div>
+      <p class="note" data-vi="Bản nháp: ảnh, đường dẫn và danh sách bên dưới là nội dung mẫu." data-en="Draft: photo, links and lists below are sample content.">Bản nháp: ảnh, đường dẫn và danh sách bên dưới là nội dung mẫu.</p>
+    </div>
+  </aside>
+</div></header>
+
+<section class="band" id="research"><div class="wrap">
+  <div class="sechead"><div><h2 data-vi="Hướng nghiên cứu" data-en="Research interests">Hướng nghiên cứu</h2></div></div>
+  <div class="interests" id="interests"></div>
+</div></section>
+
+<section class="band alt" id="tools"><div class="wrap">
+  <div class="sechead">
+    <div><h2 data-vi="Công cụ học tiếng Anh" data-en="English learning tools">Công cụ học tiếng Anh</h2><p data-vi="Mở trực tiếp trên trình duyệt, không cần cài đặt hay đăng nhập." data-en="Open in any browser, no install or sign-in needed.">Mở trực tiếp trên trình duyệt, không cần cài đặt hay đăng nhập.</p></div>
+    <div class="chips" id="tfilter"></div>
+  </div>
+  <div class="grid" id="toolgrid"></div>
+</div></section>
+
+<section class="band" id="videos"><div class="wrap">
+  <div class="sechead">
+    <div><h2 data-vi="Video học tập & nghiên cứu" data-en="Learning & research videos">Video học tập &amp; nghiên cứu</h2><p data-vi="Bài giảng ngắn, hướng dẫn dùng công cụ và chia sẻ phương pháp nghiên cứu." data-en="Short lectures, tool walkthroughs and research-method talks.">Bài giảng ngắn, hướng dẫn dùng công cụ và chia sẻ phương pháp nghiên cứu.</p></div>
+    <div class="chips" id="vfilter"></div>
+  </div>
+  <div class="grid" id="vidgrid"></div>
+</div></section>
+
+<section class="band alt" id="pubs"><div class="wrap">
+  <div class="sechead"><div><h2 data-vi="Công bố khoa học" data-en="Publications">Công bố khoa học</h2><p data-vi="Bài báo, kỷ yếu hội thảo và báo cáo. Danh sách mẫu, sẽ thay bằng công bố thật." data-en="Articles, proceedings and talks. Sample list, to be replaced.">Bài báo, kỷ yếu hội thảo và báo cáo. Danh sách mẫu, sẽ thay bằng công bố thật.</p></div></div>
+  <div class="pubs" id="publist"></div>
+</div></section>
+
+<section class="band" id="teaching"><div class="wrap">
+  <div class="sechead"><div><h2 data-vi="Giảng dạy" data-en="Teaching">Giảng dạy</h2></div></div>
+  <div class="courses" id="courselist"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div><h2 data-vi="Liên hệ hợp tác" data-en="Get in touch">Liên hệ hợp tác</h2><p data-vi="Trao đổi về nghiên cứu, mời báo cáo, hoặc góp ý cho các công cụ học tiếng Anh." data-en="For research collaboration, talk invitations, or feedback on the tools.">Trao đổi về nghiên cứu, mời báo cáo, hoặc góp ý cho các công cụ học tiếng Anh.</p></div>
+  <div class="btns"><a class="btn" href="#">email@sgu.edu.vn</a><a class="btn" href="#">Facebook</a><a class="btn" href="#">Zalo</a></div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Mai Hoàng Việt · Khoa Ngoại ngữ, Trường Đại học Sài Gòn</div></footer>
+
+<script>
+{
+const C=["#1e3a8a","#24438f","#1a3278","#2c4d9c","#203d85","#172d6c"];
+const interests=[
+ ["Ngôn ngữ học tri nhận","Cognitive linguistics","Ẩn dụ ý niệm, phạm trù hoá, ngữ pháp tri nhận.","Conceptual metaphor, categorisation, cognitive grammar."],
+ ["Sự kiện chuyển động","Motion events","Cách tiếng Anh và tiếng Việt mô tả chuyển động theo khung Talmy.","How English and Vietnamese encode motion, after Talmy."],
+ ["Phân tích diễn ngôn","Discourse analysis","Liên kết, mạch lạc và cấu trúc văn bản học thuật.","Cohesion, coherence and academic text structure."],
+ ["AI trong viết học thuật","AI in academic writing","Sinh viên dùng AI khi viết đề cương nghiên cứu.","How students use AI when drafting research proposals."],
+ ["Giảng dạy IELTS","IELTS pedagogy","Phản hồi bài viết, rubric và độ tin cậy chấm điểm.","Writing feedback, rubrics and rater reliability."]];
+const tools=[
+ ["IPA Trainer","Nghe và gõ phiên âm IPA cho 600 từ thông dụng, chấm điểm ngay.","Hear a word, type its IPA, get instant scoring.","Phát âm","ipa"],
+ ["Collocation Cards","Thẻ ghi nhớ cụm từ theo chủ đề IELTS, có lặp lại ngắt quãng.","Topic-based collocation flashcards with spaced repetition.","Từ vựng","cards"],
+ ["Writing Task 2 Checker","Kiểm tra bố cục, từ nối và độ dài bài viết Task 2 theo rubric.","Checks structure, linkers and length against the Task 2 rubric.","IELTS","bars"],
+ ["Reading Timer","Luyện đọc IELTS có bấm giờ từng đoạn và thống kê tốc độ.","Timed IELTS reading practice with per-passage speed stats.","IELTS","clock"],
+ ["Word Family Builder","Kéo thả để ghép danh, động, tính, trạng từ cùng họ từ.","Drag-and-drop word-family builder.","Từ vựng","blocks"],
+ ["Minimal Pairs","Phân biệt cặp âm dễ nhầm như /ɪ/–/iː/, /s/–/ʃ/.","Practise tricky sound pairs such as /ɪ/–/iː/.","Phát âm","wave"]];
+const vids=[
+ ["Ẩn dụ ý niệm trong 10 phút","Bài giảng","12:40",0],["Cách dùng IPA Trainer","Hướng dẫn công cụ","05:15",1],["Task 2: mở bài trong 4 câu","IELTS","09:02",3],
+ ["Khung Talmy cho người mới","Nghiên cứu","18:30",4],["Viết đề cương nghiên cứu với AI","Nghiên cứu","15:10",2],["Collocation chủ đề Education","IELTS","07:48",5]];
+const pubs=[
+ [2026,[["Kỷ yếu","Proceedings","Mô tả sự kiện chuyển động trong lời kể của người học tiếng Anh","Kỷ yếu hội thảo ICELT 2026 (đồng tác giả)"],["Bài báo","Article","Sinh viên Ngôn ngữ Anh dùng AI khi viết đề cương nghiên cứu: một khảo sát tại Đại học Sài Gòn","Tạp chí Khoa học Đại học Sài Gòn"]]],
+ [2025,[["Báo cáo","Talk","Thiết kế công cụ web nhỏ cho lớp IELTS","Hội thảo giảng dạy tiếng Anh cấp khoa"]]],
+ [2022,[["Luận văn","Thesis","Luận văn thạc sĩ Ngôn ngữ Anh","Trường Đại học Công nghệ TP.HCM (HUTECH)"]]]];
+const courses=[
+ ["Phân tích diễn ngôn","Discourse Analysis","813075","Liên kết, mạch lạc, phân tích văn bản thực tế."],
+ ["Nhập môn Ngôn ngữ học tri nhận","Introduction to Cognitive Linguistics","813412","Ẩn dụ, hoán dụ, lược đồ hình ảnh, phạm trù."],
+ ["Đọc – Viết 4 (CLC)","Reading – Writing 4","813411","Đọc học thuật và viết luận cho chương trình chất lượng cao."],
+ ["Luyện thi IELTS","IELTS preparation","3.0 → 6.5+","Lớp nền tảng, 5.0–6.0 và 6.0–6.5+."]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang="vi",tf="all",vf="all";
+const art=(k,c)=>{const b=`<rect width="300" height="130" fill="${c}"/>`;const m={
+ ipa:`<text x="150" y="88" text-anchor="middle" font-family=""Be Vietnam Pro",sans-serif" font-size="56" font-weight="700" fill="#fff">/ˈwɜːd/</text>`,
+ cards:`<rect x="70" y="30" width="120" height="76" rx="6" fill="#ffffff55" transform="rotate(-8 130 68)"/><rect x="100" y="28" width="130" height="80" rx="6" fill="#fff"/><text x="165" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="${c}">make progress</text>`,
+ bars:[40,70,55,90].map((h,i)=>`<rect x="${70+i*44}" y="${110-h}" width="30" height="${h}" rx="3" fill="#fff" opacity="${.55+i*.15}"/>`).join(''),
+ clock:`<circle cx="150" cy="65" r="44" fill="none" stroke="#fff" stroke-width="8"/><path d="M150 65V36M150 65l22 14" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`,
+ blocks:[0,1,2,3].map(i=>`<rect x="${58+i*48}" y="${40+(i%2)*16}" width="42" height="42" rx="5" fill="#fff" opacity="${1-i*.15}"/>`).join(''),
+ wave:`<path d="M30 65`+Array.from({length:12},(_,i)=>` q10 ${i%2?40:-40} 20 0`).join('')+`" fill="none" stroke="#fff" stroke-width="6"/>`};
+ return `<svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b}${m[k]}</svg>`};
+const chips=(el,list,cur,id)=>{document.getElementById(el).innerHTML=list.map(t=>`<button class="chip" data-f="${id}" data-v="${esc(t)}" aria-pressed="${t===cur}">${t==="all"?(lang==="vi"?"Tất cả":"All"):esc(t)}</button>`).join('')};
+const render=()=>{
+ const v=lang==="vi";
+ document.getElementById("interests").innerHTML=interests.map(r=>`<div><b>${esc(v?r[0]:r[1])}</b><span>${esc(v?r[2]:r[3])}</span></div>`).join('');
+ chips("tfilter",["all",...new Set(tools.map(t=>t[3]))],tf,"t");
+ document.getElementById("toolgrid").innerHTML=tools.filter(t=>tf==="all"||t[3]===tf).map((t,i)=>`<article class="tool"><div class="art">${art(t[4],C[tools.indexOf(t)%C.length])}</div><div class="body"><span class="tag">${esc(t[3])}</span><h3>${esc(t[0])}</h3><p>${esc(v?t[1]:t[2])}</p><a class="go" href="#">${v?"Dùng ngay":"Open tool"}</a></div></article>`).join('');
+ chips("vfilter",["all",...new Set(vids.map(t=>t[1]))],vf,"v");
+ document.getElementById("vidgrid").innerHTML=vids.filter(t=>vf==="all"||t[1]===vf).map(t=>`<a class="vid" href="#"><div class="thumb" style="background:${C[t[3]]}"><span class="play"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1l17 10L2 21z" fill="${C[t[3]]}"/></svg></span><span class="t">${esc(t[0])}</span><span class="dur">${esc(t[2])}</span></div><small>${esc(t[1])}</small></a>`).join('');
+ document.getElementById("publist").innerHTML=pubs.map(([y,items])=>`<div class="y">${y}</div><div class="p">${items.map(p=>`<div><span class="k">${esc(v?p[0]:p[1])}</span><b>${esc(p[2])}</b><br><em>${esc(p[3])}</em></div>`).join('')}</div>`).join('');
+ document.getElementById("courselist").innerHTML=courses.map(c=>`<div class="course"><h3>${esc(v?c[0]:c[1])}</h3><code>${esc(c[2])}</code><p>${esc(c[3])}</p></div>`).join('');
+ document.querySelectorAll("[data-vi]").forEach(e=>e.textContent=e.dataset[lang]);
+ document.documentElement.lang=lang;
+ document.getElementById("lvi").setAttribute("aria-pressed",v);document.getElementById("len").setAttribute("aria-pressed",!v);
+};
+document.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.f==="t")tf=b.dataset.v;else vf=b.dataset.v;render()});
+const setLang=l=>{lang=l;try{localStorage.setItem("lang",l)}catch(_){}render()};
+document.getElementById("lvi").onclick=()=>setLang("vi");
+document.getElementById("len").onclick=()=>setLang("en");
+try{lang=localStorage.getItem("lang")||"vi"}catch(_){}
+render();
+}
+</script>
+</body>
+</html>
